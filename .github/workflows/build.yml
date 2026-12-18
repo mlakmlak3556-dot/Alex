@@ -6,7 +6,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o Alex-Android.jpg -d project
+        run: |
+          ls -la
+          f=$(ls *.jpg *.jpeg *.zip 2>/dev/null | head -1)
+          echo "Found: $f"
+          unzip -o "$f" -d project
+          ls -la project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
